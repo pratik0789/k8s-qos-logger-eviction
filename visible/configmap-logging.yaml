@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: logging-config
+  namespace: default
+data:
+  FLUSH_INTERVAL: "600"
+  LOG_PATH: /var/log/app/service.log
+  ROTATION: "size"
+  MAX_SIZE: 7Mi
+  RETENTION: "1"

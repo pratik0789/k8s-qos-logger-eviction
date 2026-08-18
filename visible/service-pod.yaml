@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-service-7d9f8c6b5-x8k2p
+  namespace: default
+  labels:
+    app: api-service
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: api-service-7d9f8c6b5
+spec:
+  containers:
+  - name: api
+    image: internal/app-service:v1.2.3
+    ports:
+    - containerPort: 8080
+    resources:
+      requests:
+        memory: 1Mi
+        cpu: 500m
+      limits:
+        memory: 1Mi
+        cpu: 500m
+    env:
+    - name: LOGGER_ENDPOINT
+      value: http://logger-pod:9000/write

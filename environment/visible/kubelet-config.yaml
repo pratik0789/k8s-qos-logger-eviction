@@ -1,0 +1,11 @@
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+maxPods: 5
+address: 0.0.0.0
+port: 10250
+evictionHard:
+  memory.available: 100Mi
+systemReserved:
+  memory: 1Mi
+kubeReserved:
+  memory: 1Mi
